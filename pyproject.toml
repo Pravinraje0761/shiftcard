@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shiftcard"
+version = "0.1.0"
+description = "A one-command report card for how a medical image classifier holds up when the hospital, camera or scanner changes."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Pravin Raj E" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "Pillow>=9.1"]
+keywords = ["medical imaging", "distribution shift", "robustness", "calibration", "selective prediction", "deep learning"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=1.12"]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/Pravinraje0761/shiftcard"
+Issues = "https://github.com/Pravinraje0761/shiftcard/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shiftcard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
