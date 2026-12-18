@@ -9,7 +9,7 @@ description = "A one-command report card for how a medical image classifier hold
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Pravin Raj E" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["numpy>=1.22", "Pillow>=9.1"]
 keywords = ["medical imaging", "distribution shift", "robustness", "calibration", "selective prediction", "deep learning"]
 classifiers = [

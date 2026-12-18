@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Pravinraje0761/shiftcard/actions/workflows/ci.yml/badge.svg)](https://github.com/Pravinraje0761/shiftcard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
 Your model scores 0.96 on its test set. Then it meets images from a different site: a darker
 camera, another white balance, heavier compression. shiftcard tells you **which of those changes
