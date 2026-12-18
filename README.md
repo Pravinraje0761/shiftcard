@@ -5,6 +5,7 @@
 [![CI](https://github.com/Pravinraje0761/shiftcard/actions/workflows/ci.yml/badge.svg)](https://github.com/Pravinraje0761/shiftcard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Pravinraje0761/shiftcard/blob/main/examples/quickstart.ipynb)
 
 Your model scores 0.96 on its test set. Then it meets images from a different site: a darker
 camera, another white balance, heavier compression. shiftcard tells you **which of those changes
@@ -19,6 +20,8 @@ hospital finds out.
 pip install git+https://github.com/Pravinraje0761/shiftcard
 python -m shiftcard demo          # writes shiftcard_demo.html
 ```
+
+Or try it in the browser with the [Colab notebook](https://colab.research.google.com/github/Pravinraje0761/shiftcard/blob/main/examples/quickstart.ipynb).
 
 With your own model, all you need is a function from images to probabilities:
 
@@ -105,6 +108,10 @@ Contributions and new shifts are welcome; please open an issue first.
 pip install -e ".[dev]"
 pytest
 ```
+
+## Citing
+
+If shiftcard helps your work, please cite it using [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button).
 
 ## License
 

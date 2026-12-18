@@ -28,9 +28,12 @@ def as_float_images(images) -> np.ndarray:
     if x.ndim != 4:
         raise ValueError(f"expected images shaped (N, H, W) or (N, H, W, C), got {x.shape}")
     if x.shape[-1] not in (1, 3):
+        hint = ""
+        if x.shape[1] in (1, 3):
+            hint = " These look channels-first; use images.transpose(0, 2, 3, 1)."
         raise ValueError(
             f"expected 1 or 3 channels in the last axis, got {x.shape[-1]}; "
-            "pass channels-last images (N, H, W, C)"
+            f"pass channels-last images (N, H, W, C).{hint}"
         )
     if x.dtype == np.uint8:
         return x.astype(np.float32) / 255.0
@@ -124,9 +127,23 @@ def stress_test(
         raise ValueError(f"got {len(x)} images but {len(y)} labels")
     if len(y) == 0:
         raise ValueError("the test set is empty")
+    if y.min() < 0:
+        raise ValueError("labels must be integers from 0 to num_classes - 1")
+    severities = [int(s) for s in severities]
+    if not severities:
+        raise ValueError("severities must contain at least one value from 1 to 5")
+    bad = [s for s in severities if s not in (1, 2, 3, 4, 5)]
+    if bad:
+        raise ValueError(f"severities must be from 1 to 5, got {bad}")
+    shift_list = get_shifts(shifts)
 
     clean_probs = _predict_all(predict, x, batch_size)
-    k = max(clean_probs.shape[1], int(y.max()) + 1)
+    k = clean_probs.shape[1]
+    if y.max() >= k:
+        raise ValueError(
+            f"labels go up to {int(y.max())} but predict returns {k} class scores; "
+            "labels must be integers from 0 to num_classes - 1"
+        )
     clean_conf = clean_probs.max(axis=1)
     clean_correct = clean_probs.argmax(axis=1) == y
     threshold = M.threshold_for_risk(clean_conf, clean_correct, target_risk)
@@ -135,7 +152,7 @@ def stress_test(
     results, skipped, examples = [], [], {}
     example_index = 0
     mid = sorted(severities)[len(severities) // 2]
-    for shift_id, shift in enumerate(get_shifts(shifts)):
+    for shift_id, shift in enumerate(shift_list):
         if not isinstance(shift, Shift):
             raise TypeError(f"expected a Shift, got {type(shift).__name__}")
         if shift.needs_color and x.shape[-1] != 3:
@@ -162,8 +179,8 @@ def stress_test(
         skipped=skipped,
         target_risk=target_risk,
         threshold=threshold,
-        severities=[int(s) for s in severities],
-        descriptions={s.name: s.description for s in get_shifts(shifts)},
+        severities=severities,
+        descriptions={s.name: s.description for s in shift_list},
         clean_example=_thumbnail(x[example_index]),
         examples=examples,
         example_severity=int(mid),

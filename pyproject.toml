@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.18"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -7,14 +7,14 @@ name = "shiftcard"
 version = "0.1.0"
 description = "A one-command report card for how a medical image classifier holds up when the hospital, camera or scanner changes."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Pravin Raj E" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.22", "Pillow>=9.1"]
 keywords = ["medical imaging", "distribution shift", "robustness", "calibration", "selective prediction", "deep learning"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Intended Audience :: Science/Research",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Scientific/Engineering :: Medical Science Apps.",

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use shiftcard, please cite it as below."
+title: "shiftcard: a report card for medical image classifiers under distribution shift"
+authors:
+  - family-names: "E"
+    given-names: "Pravin Raj"
+version: 0.1.0
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/Pravinraje0761/shiftcard"
+keywords:
+  - medical imaging
+  - distribution shift
+  - robustness
+  - calibration

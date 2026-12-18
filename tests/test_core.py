@@ -65,3 +65,42 @@ def test_demo_model_is_fragile_to_colour(tmp_path):
     data = json.loads(report.to_json())
     assert data["n_images"] == 200 and len(data["results"]) == 4
     assert "color_cast" in report.summary()
+
+
+def _const(batch):
+    return np.tile([0.4, 0.6], (len(batch), 1))
+
+
+def test_generator_shifts_keep_descriptions():
+    x = np.zeros((4, 8, 8, 3), dtype=np.float32)
+    report = stress_test(_const, x, [0, 1, 0, 1], shifts=(s for s in ["jpeg", "gamma"]), severities=[1])
+    assert set(report.descriptions) == {"jpeg", "gamma"}
+    assert report.shift_names == ["jpeg", "gamma"]
+
+
+@pytest.mark.parametrize("severities", [[], [0], [6], [1, 7]])
+def test_bad_severities(severities):
+    with pytest.raises(ValueError):
+        stress_test(_const, np.zeros((2, 8, 8, 3)), [0, 1], severities=severities)
+
+
+def test_negative_labels_rejected():
+    with pytest.raises(ValueError):
+        stress_test(_const, np.zeros((2, 8, 8, 3)), [-1, 0])
+
+
+def test_labels_beyond_model_classes_rejected():
+    with pytest.raises(ValueError, match="labels go up to 2"):
+        stress_test(_const, np.zeros((3, 8, 8, 3)), [0, 1, 2])
+
+
+def test_channels_first_hint():
+    with pytest.raises(ValueError, match="channels-first"):
+        as_float_images(np.zeros((2, 3, 16, 16), dtype=np.float32))
+
+
+def test_html_escapes_user_text():
+    report = stress_test(_const, np.zeros((2, 8, 8, 3)), [0, 1], shifts=["jpeg"], severities=[1],
+                         class_names=["<script>", "b"], model_name="<b>m</b>")
+    html = report.to_html()
+    assert "<script>" not in html and "&lt;script&gt;" in html
